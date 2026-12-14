@@ -1,0 +1,115 @@
+name: Policy Update
+description: Submit a new company AI interview policy or update an existing entry with an official primary source.
+title: "[Policy Update]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every entry in this repository requires an official primary source (company careers page, engineering blog, ATS job posting, or candidate handbook PDF). Submissions citing third-party forums, social threads, prep sites, or aggregators (Blind, Glassdoor, Levels.fyi, Reddit, LeetCode, 1point3acres, Quora, Medium, X/Twitter, Hacker News, YouTube, Substack, Interview Query, Exponent, Prepfully, IGotAnOffer, interviewing.io) cannot be merged.
+
+  - type: input
+    id: company
+    attributes:
+      label: Company Name
+      placeholder: "Example: Stripe"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: change_type
+    attributes:
+      label: Change Type
+      options:
+        - Add new company
+        - Update existing policy
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Policy Scope
+      options:
+        - company_wide (Applies broadly across engineering hiring)
+        - role_specific (Stated on a specific role posting)
+        - track_specific (Stated in a track-specific guide such as internships or Data Science)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: stance
+    attributes:
+      label: Policy Stance
+      options:
+        - allowed (AI tools permitted in live coding rounds)
+        - varies_by_round (AI tools permitted in designated rounds, assessments, or tracks)
+        - restricted (AI tools prohibited in live interviews unless authorized)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: live_allowed
+    attributes:
+      label: Live Coding AI Allowed
+      options:
+        - "Yes"
+        - "No"
+        - "Varies by round / Not stated"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: prep_allowed
+    attributes:
+      label: Interview Prep AI Allowed
+      options:
+        - "Yes"
+        - "No"
+        - "Not stated"
+    validations:
+      required: false
+
+  - type: input
+    id: source_url
+    attributes:
+      label: Official Primary-Source URL
+      description: Direct https:// link to an official employer page, blog post, or candidate document.
+      placeholder: "https://company.com/careers/ai-interview-policy"
+    validations:
+      required: true
+
+  - type: textarea
+    id: source_quote
+    attributes:
+      label: Relevant Official Excerpt
+      description: Paste the exact sentence or paragraph from the official page that states the policy.
+      placeholder: "Quote from the official policy page..."
+    validations:
+      required: true
+
+  - type: input
+    id: allowed_tools
+    attributes:
+      label: Explicitly Named Evaluated-Round AI Tools (Optional)
+      description: Comma-separated tools explicitly permitted during evaluated rounds or assessments (not prep-only).
+      placeholder: "Cursor, Claude Code"
+    validations:
+      required: false
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Proposed Short Summary (max 165 chars)
+      description: Plain, factual summary front-loading live-coding rules and exceptions without speculation.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: verification
+    attributes:
+      label: Verification Checklist
+      options:
+        - label: The linked URL is an official company primary source (not a forum, social post, prep site, or aggregator).
+          required: true
+        - label: I checked the linked page directly and confirmed the excerpt matches the current published policy.
+          required: true
