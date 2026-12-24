@@ -26,7 +26,7 @@ Each object in `companies` requires these fields:
 | `company_id` | string | Unique lowercase kebab-case slug (for example, `jane-street`) |
 | `company` | string | Official display name |
 | `scope` | string | One of `company_wide`, `role_specific`, or `track_specific` |
-| `scope_note` | string or `null` | `null` for `company_wide`; short inline label (max 40 chars, e.g. `FDE/TAM SQL only`) otherwise |
+| `scope_note` | string or `null` | `null` for `company_wide`; short inline label (max 40 chars, e.g. `Forward deployed engineer, SQL`) otherwise |
 | `stance` | string | One of `allowed`, `varies_by_round`, or `restricted` |
 | `live_allowed` | boolean or `null` | `true` for `allowed`, `false` for `restricted`, `false` or `null` for `varies_by_round` |
 | `prep_allowed` | boolean or `null` | `true` if prep use is explicitly allowed, `false` if prohibited, `null` if not stated |
