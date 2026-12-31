@@ -17,7 +17,7 @@ CI validation rejects blocked third-party domains automatically, and a weekly li
 
 ## Editing `data/policies.json`
 
-`data/policies.json` is the single source of truth. Never edit `README.md` or `data/policies.csv` by hand. The latest verification date is derived automatically from the newest `observed_on` value.
+`data/policies.json` is the single source of truth. Never edit `README.md`, `data/policies.csv`, or `.github/assets/stance-breakdown.svg` by hand. The latest verification date is derived automatically from the newest `observed_on` value.
 
 Each object in `companies` requires these fields:
 
@@ -45,7 +45,7 @@ Keep the `companies` array sorted alphabetically by `company`.
 ## Local Workflow
 
 1. Edit `data/policies.json`.
-2. Regenerate `README.md` and `data/policies.csv`:
+2. Regenerate `README.md`, `data/policies.csv`, and `.github/assets/stance-breakdown.svg`:
 
 ```bash
 python3 scripts/validate_and_render.py

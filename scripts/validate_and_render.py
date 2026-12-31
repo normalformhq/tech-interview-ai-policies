@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Validate data/policies.json and deterministically render README.md and data/policies.csv.
+"""Validate data/policies.json and deterministically render README.md, data/policies.csv, and .github/assets/stance-breakdown.svg.
 
 Zero external dependencies (Python 3 standard library only).
 
 Usage:
-    python3 scripts/validate_and_render.py          # Validate and render README.md + data/policies.csv
+    python3 scripts/validate_and_render.py          # Validate and render README.md, CSV, and SVG
     python3 scripts/validate_and_render.py --check  # Validate and verify generated files are in sync
 """
 
@@ -20,12 +20,18 @@ import sys
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
+from xml.sax.saxutils import escape as xml_escape
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = REPO_ROOT / "data" / "policies.json"
 CSV_PATH = REPO_ROOT / "data" / "policies.csv"
 README_PATH = REPO_ROOT / "README.md"
+SVG_PATH = REPO_ROOT / ".github" / "assets" / "stance-breakdown.svg"
 
+RAW_DATA_BASE_URL = (
+    "https://raw.githubusercontent.com/normalformhq/tech-interview-ai-policies/main/data"
+)
+TRACKER_URL = "https://www.normalform.io/companies/ai-policies"
 ISSUES_NEW_URL = (
     "https://github.com/normalformhq/tech-interview-ai-policies/issues/new/choose"
 )
@@ -389,6 +395,127 @@ def format_tools_env_cell(entry: dict[str, Any]) -> str:
     return env
 
 
+def render_stance_svg(data: dict[str, Any]) -> str:
+    """Render an 840x180 Calm-Instrument SVG breakdown card from data/policies.json."""
+    companies: list[dict[str, Any]] = data["companies"]
+    last_updated = derive_last_updated(companies)
+    counts = {stance: 0 for stance in ALLOWED_STANCES}
+    for entry in companies:
+        counts[entry["stance"]] += 1
+    total = len(companies)
+
+    def pct(count: int) -> str:
+        if total == 0:
+            return "0.0%"
+        return f"{(count / total) * 100:.1f}%"
+
+    bar_x = 28.0
+    bar_y = 78.0
+    bar_w = 784.0
+    bar_h = 20.0
+
+    colors = {
+        "allowed": "#0f766e",
+        "varies_by_round": "#d97706",
+        "restricted": "#475569",
+    }
+
+    bar_rects: list[str] = []
+    dividers: list[str] = []
+    cursor_x = bar_x
+    non_zero_stances = [s for s in ALLOWED_STANCES if counts[s] > 0]
+    for idx, stance in enumerate(non_zero_stances):
+        if idx == len(non_zero_stances) - 1:
+            seg_w = max(0.0, (bar_x + bar_w) - cursor_x)
+        else:
+            seg_w = round(bar_w * (counts[stance] / total), 2) if total else 0.0
+        bar_rects.append(
+            f'    <rect x="{cursor_x:.2f}" y="{bar_y:.0f}" width="{seg_w:.2f}" '
+            f'height="{bar_h:.0f}" fill="{colors[stance]}"/>'
+        )
+        if idx > 0:
+            dividers.append(
+                f'    <rect x="{cursor_x - 0.75:.2f}" y="{bar_y:.0f}" width="1.5" '
+                f'height="{bar_h:.0f}" fill="#f8fafc"/>'
+            )
+        cursor_x += seg_w
+
+    columns = [
+        (
+            28,
+            colors["allowed"],
+            "Allowed",
+            f"{counts['allowed']} ({pct(counts['allowed'])})",
+            "Live coding permitted",
+        ),
+        (
+            292,
+            colors["varies_by_round"],
+            "Varies by round",
+            f"{counts['varies_by_round']} ({pct(counts['varies_by_round'])})",
+            "Designated rounds or tracks",
+        ),
+        (
+            560,
+            colors["restricted"],
+            "Restricted",
+            f"{counts['restricted']} ({pct(counts['restricted'])})",
+            "Prohibited unless authorized",
+        ),
+    ]
+
+    legend_lines: list[str] = []
+    for col_x, color, label, stat, caption in columns:
+        dot_cx = col_x + 5
+        text_x = col_x + 17
+        legend_lines.extend(
+            [
+                f'  <circle cx="{dot_cx}" cy="126" r="5" fill="{color}"/>',
+                f'  <text x="{text_x}" y="130" class="legend-label">{xml_escape(label)}</text>',
+                f'  <text x="{text_x}" y="149" class="legend-stat">{xml_escape(stat)}</text>',
+                f'  <text x="{text_x}" y="165" class="legend-sub">{xml_escape(caption)}</text>',
+            ]
+        )
+
+    title_text = xml_escape(f"{total} primary-sourced tech companies")
+    verified_text = xml_escape(f"Verified {last_updated}")
+
+    svg_lines = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="180" viewBox="0 0 840 180" role="img" '
+        f'aria-label="Tech interview AI policy stance breakdown across {total} verified companies">',
+        f"  <title>Tech Interview AI Policies: {counts['allowed']} Allowed, {counts['varies_by_round']} Varies by round, {counts['restricted']} Restricted (Verified {xml_escape(last_updated)})</title>",
+        "  <defs>",
+        '    <clipPath id="stance-bar-clip">',
+        '      <rect x="28" y="78" width="784" height="20" rx="6" ry="6"/>',
+        "    </clipPath>",
+        "    <style>",
+        '      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }',
+        "      .title { font-size: 18px; font-weight: 600; fill: #0f172a; font-variant-numeric: tabular-nums; }",
+        "      .subtitle { font-size: 12.5px; font-weight: 400; fill: #475569; }",
+        "      .meta { font-size: 12px; font-weight: 500; fill: #334155; font-variant-numeric: tabular-nums; }",
+        "      .meta-muted { font-size: 11.5px; font-weight: 400; fill: #64748b; }",
+        "      .legend-label { font-size: 13px; font-weight: 600; fill: #0f172a; }",
+        "      .legend-stat { font-size: 13px; font-weight: 600; fill: #334155; font-variant-numeric: tabular-nums; }",
+        "      .legend-sub { font-size: 11px; font-weight: 400; fill: #64748b; }",
+        "    </style>",
+        "  </defs>",
+        '  <rect x="0.5" y="0.5" width="839" height="179" rx="10" ry="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>',
+        f'  <text x="28" y="37" class="title">{title_text}</text>',
+        '  <text x="28" y="57" class="subtitle">AI tool stances in technical interviews — official employer sources only</text>',
+        f'  <text x="812" y="37" text-anchor="end" class="meta">{verified_text}</text>',
+        '  <text x="812" y="57" text-anchor="end" class="meta-muted">CC0-1.0 · normalform.io/companies/ai-policies</text>',
+        '  <g clip-path="url(#stance-bar-clip)">',
+        '    <rect x="28" y="78" width="784" height="20" fill="#e2e8f0"/>',
+        *bar_rects,
+        *dividers,
+        "  </g>",
+        *legend_lines,
+        "</svg>",
+        "",
+    ]
+    return "\n".join(svg_lines)
+
+
 def render_readme(data: dict[str, Any]) -> str:
     companies: list[dict[str, Any]] = data["companies"]
     last_updated = derive_last_updated(companies)
@@ -401,17 +528,23 @@ def render_readme(data: dict[str, Any]) -> str:
         by_stance[stance].append(entry)
 
     total = len(companies)
+    raw_json_url = f"{RAW_DATA_BASE_URL}/policies.json"
+    raw_csv_url = f"{RAW_DATA_BASE_URL}/policies.csv"
 
     lines: list[str] = [
         "# Tech Interview AI Policies",
         "",
-        "Primary-source tracker of official company policies on AI tool usage during software engineering interviews, technical assessments, and preparation. Every entry cites an official employer careers page, engineering blog, ATS job posting, or candidate handbook rather than forum posts or rumors.",
+        "Primary-sourced registry of official company policies on AI tools (Cursor, Claude Code, GitHub Copilot, ChatGPT) in technical interviews, coding assessments, and preparation.",
         "",
-        "> Maintained by [NormalForm](https://www.normalform.io). Want interactive search, stance filters, and full company interview loop breakdowns? Browse [normalform.io/companies/ai-policies](https://www.normalform.io/companies/ai-policies).",
+        f"[![Dataset License: CC0-1.0](https://img.shields.io/badge/dataset-CC0--1.0-0f766e.svg?style=flat)](LICENSE) [![Weekly Link Check](https://github.com/normalformhq/tech-interview-ai-policies/actions/workflows/check-links.yml/badge.svg)](https://github.com/normalformhq/tech-interview-ai-policies/actions/workflows/check-links.yml) [![Companies Tracked](https://img.shields.io/badge/companies-{total}%20verified-334155.svg?style=flat)](#all-verified-companies)",
         "",
-        "[Summary](#summary) · [Where AI Is Permitted](#where-ai-is-permitted) · [All Verified Companies](#all-verified-companies) · [Before Your Loop](#before-your-loop-questions-to-ask-your-recruiter) · [Methodology](#methodology-and-primary-source-policy) · [Contribute](#how-to-submit-an-update-or-correction)",
+        f"> Maintained by [NormalForm](https://www.normalform.io). Filter by stance, search by tool, and browse full company interview loop breakdowns on the live interactive tracker: **[normalform.io/companies/ai-policies]({TRACKER_URL})**.",
+        "",
+        "[Summary](#summary) · [Where AI Is Permitted](#where-ai-is-permitted) · [All Verified Companies](#all-verified-companies) · [Recruiter Email Template](#ask-your-recruiter-before-the-loop-copy-paste-template) · [Raw Dataset](#use-the-raw-dataset-json--csv) · [Methodology](#methodology-and-primary-source-policy) · [Contribute](#how-to-submit-an-update-or-correction)",
         "",
         "## Summary",
+        "",
+        f"![Tech interview AI policy stance breakdown across {total} verified companies](.github/assets/stance-breakdown.svg)",
         "",
         "| Stance | Companies | Meaning |",
         "| --- | ---: | --- |",
@@ -471,30 +604,61 @@ def render_readme(data: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "## Before Your Loop: Questions to Ask Your Recruiter",
+            "## Ask Your Recruiter Before the Loop (Copy-Paste Template)",
             "",
-            "- **Which rounds permit AI?** Ask explicitly which stages (online assessment, live coding, debugging, take-home, system design) allow or prohibit AI tools, since rules often vary by level or team.",
-            "- **BYO IDE or built-in assistant?** Confirm whether you will work in your own editor with coding agents (Cursor, Claude Code, Copilot) or inside a restricted assistant built into CoderPad or HackerRank.",
-            "- **Disable inline autocomplete before screen-sharing.** If a live coding round prohibits AI, turn off Cursor Tab, GitHub Copilot, and IDE inline completions before the call so stray suggestions do not trigger a policy flag.",
-            "- **Syntax and documentation lookups.** Clarify whether official language documentation or search engines are allowed during unassisted rounds, and whether you should announce lookups first.",
-            "- **Proctoring, monitoring, and recording opt-out.** Ask whether the assessment uses browser proctoring (such as HackerRank Proctor Mode) or AI call recording/note-taking (such as BrightHire), and whether opt-out is available.",
+            "Policies vary by team, level, and interview stage. Send this before your loop so you know what to enable or disable before screen-sharing:",
+            "",
+            "```text",
+            "Subject: Quick question on IDE and AI tool guidelines before my upcoming loop",
+            "",
+            "Hi [Recruiter Name], before my upcoming technical interviews, could you confirm which rounds permit AI coding tools (such as Cursor, GitHub Copilot, Claude Code, or a built-in assessment assistant) and which rounds should be completed without AI?",
+            "For any unassisted rounds, should I disable inline editor autocomplete in advance, and are official language docs allowed during the session?",
+            "Finally, will any stage use browser proctoring or AI call recording/note-taking?",
+            "```",
+            "",
+            "### Quick Pre-Loop Checklist",
+            "",
+            "- **Confirm round-by-round rules.** Online assessments, live coding, debugging, take-homes, and system design often carry different rules at the same company.",
+            "- **Clarify BYO IDE vs. built-in assistant.** Ask whether you will work in your own editor with coding agents or inside a platform-provided assistant (such as CoderPad or HackerRank).",
+            "- **Disable inline autocomplete before unassisted rounds.** Turn off Cursor Tab, GitHub Copilot, and IDE inline completions before screen-sharing so stray suggestions do not trigger a policy flag.",
+            "- **Verify docs and search rules.** Ask whether official language documentation is permitted during unassisted rounds and whether you should announce lookups first.",
+            "- **Check proctoring and recording.** Confirm whether assessments use browser proctoring or AI call notetakers (such as BrightHire) and whether opt-out is available.",
+            "",
+            "## Use the Raw Dataset (`JSON` / `CSV`)",
+            "",
+            "Both machine-readable files are public domain (`CC0-1.0`) and served directly from `main` for researchers, journalists, and job boards.",
+            "",
+            "**Filter AI-enabled companies with `curl` + `jq`:**",
+            "",
+            "```bash",
+            f"curl -sL {raw_json_url} | jq -r '.companies[] | select(.stance != \"restricted\") | [.company, .stance, .allowed_round] | @tsv'",
+            "```",
+            "",
+            "**Load directly into Python with `pandas`:**",
+            "",
+            "```python",
+            "import pandas as pd",
+            f'df = pd.read_csv("{raw_csv_url}")',
+            'print(df["stance"].value_counts())',
+            "```",
             "",
             "## Methodology and Primary-Source Policy",
             "",
             f"- **Primary sources only.** Every entry cites an official employer careers page, engineering blog, ATS job posting, or recruiting-hosted candidate guide over `https://`. Third-party forums, social threads, prep sites, and aggregators ({blocked_list}) fail CI validation.",
             "- **Stance definitions.** `Allowed` means official guidance permits AI tools during live coding rounds. `Varies` (`varies_by_round`) means AI tools are permitted in designated rounds, assessments, or tracks and restricted elsewhere. `Restricted` means live interviews and assessments prohibit AI tools unless explicitly authorized.",
             "- **Scope tags.** Entries without a parenthetical scope tag reflect company-wide or general engineering hiring guidance. Entries sourced from a role-specific posting or track-specific guide carry an inline tag (such as `Forward deployed engineer, SQL` or `Data science`).",
-            "- **Single source of truth.** The structured dataset lives in [`data/policies.json`](data/policies.json), including full policy `details`, `prep_allowed`, and `enforcement` metadata. Both `README.md` and [`data/policies.csv`](data/policies.csv) are generated deterministically by [`scripts/validate_and_render.py`](scripts/validate_and_render.py).",
+            "- **Single source of truth.** The structured dataset lives in [`data/policies.json`](data/policies.json), including full policy `details`, `prep_allowed`, and `enforcement` metadata. `README.md`, [`data/policies.csv`](data/policies.csv), and [`.github/assets/stance-breakdown.svg`](.github/assets/stance-breakdown.svg) are generated deterministically by [`scripts/validate_and_render.py`](scripts/validate_and_render.py).",
             "- **Verification dates.** `Verified` shows the `observed_on` date (`YYYY-MM-DD`) when the linked source was last checked, backed by a weekly automated link-rot check ([`scripts/check_links.py`](scripts/check_links.py)). Interview formats vary by role, level, and location, so confirm current rules with your recruiter before interviewing.",
             "",
             "## How to Submit an Update or Correction",
             "",
-            "1. **Pull request:** Edit [`data/policies.json`](data/policies.json), keep `companies` sorted alphabetically, and run `python3 scripts/validate_and_render.py` to regenerate `README.md` and `data/policies.csv`. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for field rules.",
+            "1. **Pull request:** Edit [`data/policies.json`](data/policies.json), keep `companies` sorted alphabetically, and run `python3 scripts/validate_and_render.py` to regenerate `README.md`, `data/policies.csv`, and `.github/assets/stance-breakdown.svg`. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for field rules.",
             f"2. **Issue form:** Go to **Issues -> New Issue** (or open [the issue chooser]({ISSUES_NEW_URL})) to submit a policy update or report a broken link or factual correction.",
             "",
             "## License",
             "",
-            "Dataset and documentation (`data/policies.json`, `data/policies.csv`, `README.md`, `CONTRIBUTING.md`) are dedicated to the public domain under CC0 1.0 Universal. Scripts, tests, and automation (`scripts/`, `tests/`, `.github/`) are licensed under the MIT License. See [`LICENSE`](LICENSE).",
+            "- **Dataset & documentation** (`data/policies.json`, `data/policies.csv`, `README.md`, `CONTRIBUTING.md`, `.github/assets/stance-breakdown.svg`): Public domain under **CC0 1.0 Universal** — see [`LICENSE`](LICENSE).",
+            "- **Scripts, tests, and automation** (`scripts/`, `tests/`, `.github/workflows/`): **MIT License** — see [`scripts/LICENSE`](scripts/LICENSE).",
             "",
         ]
     )
@@ -572,6 +736,7 @@ def main(argv: list[str] | None = None) -> int:
 
     rendered_readme = render_readme(data)
     rendered_csv = render_csv(data)
+    rendered_svg = render_stance_svg(data)
     last_updated = derive_last_updated(data["companies"])
 
     if args.check:
@@ -579,6 +744,7 @@ def main(argv: list[str] | None = None) -> int:
         for path, expected in (
             (README_PATH, rendered_readme),
             (CSV_PATH, rendered_csv),
+            (SVG_PATH, rendered_svg),
         ):
             if not path.exists():
                 out_of_sync.append(f"{path.relative_to(REPO_ROOT)} does not exist")
@@ -594,14 +760,16 @@ def main(argv: list[str] | None = None) -> int:
                 )
             return 1
         print(
-            f"OK: validated {len(data['companies'])} companies (last_updated={last_updated}) and confirmed README.md and data/policies.csv are up to date."
+            f"OK: validated {len(data['companies'])} companies (last_updated={last_updated}) and confirmed README.md, data/policies.csv, and .github/assets/stance-breakdown.svg are up to date."
         )
         return 0
 
     README_PATH.write_text(rendered_readme, encoding="utf-8")
     CSV_PATH.write_text(rendered_csv, encoding="utf-8")
+    SVG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    SVG_PATH.write_text(rendered_svg, encoding="utf-8")
     print(
-        f"Rendered {README_PATH.name} and {CSV_PATH.relative_to(REPO_ROOT)} from {DATA_PATH.relative_to(REPO_ROOT)} ({len(data['companies'])} companies, last_updated={last_updated})."
+        f"Rendered {README_PATH.name}, {CSV_PATH.relative_to(REPO_ROOT)}, and {SVG_PATH.relative_to(REPO_ROOT)} from {DATA_PATH.relative_to(REPO_ROOT)} ({len(data['companies'])} companies, last_updated={last_updated})."
     )
     return 0
 

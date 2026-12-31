@@ -1,12 +1,16 @@
 # Tech Interview AI Policies
 
-Primary-source tracker of official company policies on AI tool usage during software engineering interviews, technical assessments, and preparation. Every entry cites an official employer careers page, engineering blog, ATS job posting, or candidate handbook rather than forum posts or rumors.
+Primary-sourced registry of official company policies on AI tools (Cursor, Claude Code, GitHub Copilot, ChatGPT) in technical interviews, coding assessments, and preparation.
 
-> Maintained by [NormalForm](https://www.normalform.io). Want interactive search, stance filters, and full company interview loop breakdowns? Browse [normalform.io/companies/ai-policies](https://www.normalform.io/companies/ai-policies).
+[![Dataset License: CC0-1.0](https://img.shields.io/badge/dataset-CC0--1.0-0f766e.svg?style=flat)](LICENSE) [![Weekly Link Check](https://github.com/normalformhq/tech-interview-ai-policies/actions/workflows/check-links.yml/badge.svg)](https://github.com/normalformhq/tech-interview-ai-policies/actions/workflows/check-links.yml) [![Companies Tracked](https://img.shields.io/badge/companies-65%20verified-334155.svg?style=flat)](#all-verified-companies)
 
-[Summary](#summary) · [Where AI Is Permitted](#where-ai-is-permitted) · [All Verified Companies](#all-verified-companies) · [Before Your Loop](#before-your-loop-questions-to-ask-your-recruiter) · [Methodology](#methodology-and-primary-source-policy) · [Contribute](#how-to-submit-an-update-or-correction)
+> Maintained by [NormalForm](https://www.normalform.io). Filter by stance, search by tool, and browse full company interview loop breakdowns on the live interactive tracker: **[normalform.io/companies/ai-policies](https://www.normalform.io/companies/ai-policies)**.
+
+[Summary](#summary) · [Where AI Is Permitted](#where-ai-is-permitted) · [All Verified Companies](#all-verified-companies) · [Recruiter Email Template](#ask-your-recruiter-before-the-loop-copy-paste-template) · [Raw Dataset](#use-the-raw-dataset-json--csv) · [Methodology](#methodology-and-primary-source-policy) · [Contribute](#how-to-submit-an-update-or-correction)
 
 ## Summary
+
+![Tech interview AI policy stance breakdown across 65 verified companies](.github/assets/stance-breakdown.svg)
 
 | Stance | Companies | Meaning |
 | --- | ---: | --- |
@@ -116,27 +120,58 @@ Companies that allow AI in live coding rounds (4) appear first, followed by comp
 | **Yandex** *(Backend coding)* | Restricted | AI assistants such as Copilot, ChatGPT and Cursor are not allowed while you solve coding tasks. Standard autocomplete is fine. | [Yandex Backend Interview Guide](https://yandex.ru/jobs/interview/backend) | 2026-12-23 |
 | **Zscaler** | Restricted | No AI help in live interviews or live coding, unless a challenge is designed to include it. AI is fine for preparing. | [Zscaler Candidate AI Guide](https://www.zscaler.com/aicandidateguide) | 2026-12-23 |
 
-## Before Your Loop: Questions to Ask Your Recruiter
+## Ask Your Recruiter Before the Loop (Copy-Paste Template)
 
-- **Which rounds permit AI?** Ask explicitly which stages (online assessment, live coding, debugging, take-home, system design) allow or prohibit AI tools, since rules often vary by level or team.
-- **BYO IDE or built-in assistant?** Confirm whether you will work in your own editor with coding agents (Cursor, Claude Code, Copilot) or inside a restricted assistant built into CoderPad or HackerRank.
-- **Disable inline autocomplete before screen-sharing.** If a live coding round prohibits AI, turn off Cursor Tab, GitHub Copilot, and IDE inline completions before the call so stray suggestions do not trigger a policy flag.
-- **Syntax and documentation lookups.** Clarify whether official language documentation or search engines are allowed during unassisted rounds, and whether you should announce lookups first.
-- **Proctoring, monitoring, and recording opt-out.** Ask whether the assessment uses browser proctoring (such as HackerRank Proctor Mode) or AI call recording/note-taking (such as BrightHire), and whether opt-out is available.
+Policies vary by team, level, and interview stage. Send this before your loop so you know what to enable or disable before screen-sharing:
+
+```text
+Subject: Quick question on IDE and AI tool guidelines before my upcoming loop
+
+Hi [Recruiter Name], before my upcoming technical interviews, could you confirm which rounds permit AI coding tools (such as Cursor, GitHub Copilot, Claude Code, or a built-in assessment assistant) and which rounds should be completed without AI?
+For any unassisted rounds, should I disable inline editor autocomplete in advance, and are official language docs allowed during the session?
+Finally, will any stage use browser proctoring or AI call recording/note-taking?
+```
+
+### Quick Pre-Loop Checklist
+
+- **Confirm round-by-round rules.** Online assessments, live coding, debugging, take-homes, and system design often carry different rules at the same company.
+- **Clarify BYO IDE vs. built-in assistant.** Ask whether you will work in your own editor with coding agents or inside a platform-provided assistant (such as CoderPad or HackerRank).
+- **Disable inline autocomplete before unassisted rounds.** Turn off Cursor Tab, GitHub Copilot, and IDE inline completions before screen-sharing so stray suggestions do not trigger a policy flag.
+- **Verify docs and search rules.** Ask whether official language documentation is permitted during unassisted rounds and whether you should announce lookups first.
+- **Check proctoring and recording.** Confirm whether assessments use browser proctoring or AI call notetakers (such as BrightHire) and whether opt-out is available.
+
+## Use the Raw Dataset (`JSON` / `CSV`)
+
+Both machine-readable files are public domain (`CC0-1.0`) and served directly from `main` for researchers, journalists, and job boards.
+
+**Filter AI-enabled companies with `curl` + `jq`:**
+
+```bash
+curl -sL https://raw.githubusercontent.com/normalformhq/tech-interview-ai-policies/main/data/policies.json | jq -r '.companies[] | select(.stance != "restricted") | [.company, .stance, .allowed_round] | @tsv'
+```
+
+**Load directly into Python with `pandas`:**
+
+```python
+import pandas as pd
+df = pd.read_csv("https://raw.githubusercontent.com/normalformhq/tech-interview-ai-policies/main/data/policies.csv")
+print(df["stance"].value_counts())
+```
 
 ## Methodology and Primary-Source Policy
 
 - **Primary sources only.** Every entry cites an official employer careers page, engineering blog, ATS job posting, or recruiting-hosted candidate guide over `https://`. Third-party forums, social threads, prep sites, and aggregators (`teamblind.com`, `glassdoor.com`, `levels.fyi`, `reddit.com`, `leetcode.com`, `1point3acres.com`, `quora.com`, `medium.com`, `x.com`, `twitter.com`, `news.ycombinator.com`, `youtube.com`, `substack.com`, `interviewquery.com`, `tryexponent.com`, `prepfully.com`, `igotanoffer.com`, `interviewing.io`) fail CI validation.
 - **Stance definitions.** `Allowed` means official guidance permits AI tools during live coding rounds. `Varies` (`varies_by_round`) means AI tools are permitted in designated rounds, assessments, or tracks and restricted elsewhere. `Restricted` means live interviews and assessments prohibit AI tools unless explicitly authorized.
 - **Scope tags.** Entries without a parenthetical scope tag reflect company-wide or general engineering hiring guidance. Entries sourced from a role-specific posting or track-specific guide carry an inline tag (such as `Forward deployed engineer, SQL` or `Data science`).
-- **Single source of truth.** The structured dataset lives in [`data/policies.json`](data/policies.json), including full policy `details`, `prep_allowed`, and `enforcement` metadata. Both `README.md` and [`data/policies.csv`](data/policies.csv) are generated deterministically by [`scripts/validate_and_render.py`](scripts/validate_and_render.py).
+- **Single source of truth.** The structured dataset lives in [`data/policies.json`](data/policies.json), including full policy `details`, `prep_allowed`, and `enforcement` metadata. `README.md`, [`data/policies.csv`](data/policies.csv), and [`.github/assets/stance-breakdown.svg`](.github/assets/stance-breakdown.svg) are generated deterministically by [`scripts/validate_and_render.py`](scripts/validate_and_render.py).
 - **Verification dates.** `Verified` shows the `observed_on` date (`YYYY-MM-DD`) when the linked source was last checked, backed by a weekly automated link-rot check ([`scripts/check_links.py`](scripts/check_links.py)). Interview formats vary by role, level, and location, so confirm current rules with your recruiter before interviewing.
 
 ## How to Submit an Update or Correction
 
-1. **Pull request:** Edit [`data/policies.json`](data/policies.json), keep `companies` sorted alphabetically, and run `python3 scripts/validate_and_render.py` to regenerate `README.md` and `data/policies.csv`. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for field rules.
+1. **Pull request:** Edit [`data/policies.json`](data/policies.json), keep `companies` sorted alphabetically, and run `python3 scripts/validate_and_render.py` to regenerate `README.md`, `data/policies.csv`, and `.github/assets/stance-breakdown.svg`. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for field rules.
 2. **Issue form:** Go to **Issues -> New Issue** (or open [the issue chooser](https://github.com/normalformhq/tech-interview-ai-policies/issues/new/choose)) to submit a policy update or report a broken link or factual correction.
 
 ## License
 
-Dataset and documentation (`data/policies.json`, `data/policies.csv`, `README.md`, `CONTRIBUTING.md`) are dedicated to the public domain under CC0 1.0 Universal. Scripts, tests, and automation (`scripts/`, `tests/`, `.github/`) are licensed under the MIT License. See [`LICENSE`](LICENSE).
+- **Dataset & documentation** (`data/policies.json`, `data/policies.csv`, `README.md`, `CONTRIBUTING.md`, `.github/assets/stance-breakdown.svg`): Public domain under **CC0 1.0 Universal** — see [`LICENSE`](LICENSE).
+- **Scripts, tests, and automation** (`scripts/`, `tests/`, `.github/workflows/`): **MIT License** — see [`scripts/LICENSE`](scripts/LICENSE).

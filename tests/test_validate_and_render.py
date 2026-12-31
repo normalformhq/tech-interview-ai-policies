@@ -11,6 +11,7 @@ import json
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest import mock
 
@@ -240,6 +241,62 @@ class RenderTests(unittest.TestCase):
             rendered.index("> Maintained by [NormalForm]"),
             rendered.index("[Summary](#summary)"),
         )
+        self.assertIn(".github/assets/stance-breakdown.svg", rendered)
+        self.assertIn("https://www.normalform.io/companies/ai-policies", rendered)
+        self.assertIn("Ask Your Recruiter Before the Loop (Copy-Paste Template)", rendered)
+        self.assertIn(
+            "https://raw.githubusercontent.com/normalformhq/tech-interview-ai-policies/main/data/policies.json",
+            rendered,
+        )
+        self.assertIn(
+            "https://raw.githubusercontent.com/normalformhq/tech-interview-ai-policies/main/data/policies.csv",
+            rendered,
+        )
+        self.assertIn("[`scripts/LICENSE`](scripts/LICENSE)", rendered)
+
+    def test_render_stance_svg_is_valid_xml_with_exact_counts(self) -> None:
+        data = make_dataset(
+            make_entry(
+                company_id="alpha",
+                company="Alpha",
+                stance="allowed",
+                live_allowed=True,
+                allowed_round="Live coding",
+                environment="BYO IDE",
+                observed_on="2026-12-10",
+            ),
+            make_entry(
+                company_id="beta",
+                company="Beta",
+                stance="varies_by_round",
+                live_allowed=None,
+                allowed_round="Take-home",
+                environment="BYO IDE",
+                observed_on="2026-12-12",
+            ),
+            make_entry(
+                company_id="gamma",
+                company="Gamma",
+                stance="restricted",
+                live_allowed=False,
+                observed_on="2026-12-11",
+            ),
+            make_entry(
+                company_id="delta",
+                company="Delta",
+                stance="restricted",
+                live_allowed=False,
+                observed_on="2026-12-11",
+            ),
+        )
+        svg_text = vr.render_stance_svg(data)
+        root = ET.fromstring(svg_text)
+        self.assertEqual(root.attrib["width"], "840")
+        self.assertEqual(root.attrib["height"], "180")
+        self.assertIn("4 primary-sourced tech companies", svg_text)
+        self.assertIn("Verified 2026-12-12", svg_text)
+        self.assertIn("1 (25.0%)", svg_text)
+        self.assertIn("2 (50.0%)", svg_text)
 
     def test_render_csv_round_trip(self) -> None:
         data = make_dataset(
@@ -273,6 +330,7 @@ class RenderTests(unittest.TestCase):
             data_path = data_dir / "policies.json"
             csv_path = data_dir / "policies.csv"
             readme_path = root / "README.md"
+            svg_path = root / ".github" / "assets" / "stance-breakdown.svg"
             data_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
             with (
@@ -280,6 +338,7 @@ class RenderTests(unittest.TestCase):
                 mock.patch.object(vr, "DATA_PATH", data_path),
                 mock.patch.object(vr, "CSV_PATH", csv_path),
                 mock.patch.object(vr, "README_PATH", readme_path),
+                mock.patch.object(vr, "SVG_PATH", svg_path),
                 contextlib.redirect_stdout(io.StringIO()),
                 contextlib.redirect_stderr(io.StringIO()),
             ):
@@ -297,6 +356,11 @@ class RenderTests(unittest.TestCase):
                 # Regenerate and mutate README -> fails --check.
                 self.assertEqual(vr.main([]), 0)
                 readme_path.write_text("stale\n", encoding="utf-8")
+                self.assertEqual(vr.main(["--check"]), 1)
+
+                # Regenerate and mutate SVG -> fails --check.
+                self.assertEqual(vr.main([]), 0)
+                svg_path.write_text("stale\n", encoding="utf-8")
                 self.assertEqual(vr.main(["--check"]), 1)
 
                 # Deep copy sanity check: repo dataset stays intact.
