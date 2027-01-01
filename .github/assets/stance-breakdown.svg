@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="180" viewBox="0 0 840 180" role="img" aria-label="Tech interview AI policy stance breakdown across 79 verified companies">
-  <title>Tech Interview AI Policies: 3 Allowed, 25 Varies by round, 51 Restricted (Verified 2027-01-01)</title>
+  <title>Tech Interview AI Policies: 3 Allowed, 26 Varies by round, 50 Restricted (Verified 2027-01-01)</title>
   <defs>
     <clipPath id="stance-bar-clip">
       <rect x="28" y="78" width="784" height="20" rx="6" ry="6"/>
@@ -23,10 +23,10 @@
   <g clip-path="url(#stance-bar-clip)">
     <rect x="28" y="78" width="784" height="20" fill="#e2e8f0"/>
     <rect x="28.00" y="78" width="29.77" height="20" fill="#0f766e"/>
-    <rect x="57.77" y="78" width="248.10" height="20" fill="#d97706"/>
-    <rect x="305.87" y="78" width="506.13" height="20" fill="#475569"/>
+    <rect x="57.77" y="78" width="258.03" height="20" fill="#d97706"/>
+    <rect x="315.80" y="78" width="496.20" height="20" fill="#475569"/>
     <rect x="57.02" y="78" width="1.5" height="20" fill="#f8fafc"/>
-    <rect x="305.12" y="78" width="1.5" height="20" fill="#f8fafc"/>
+    <rect x="315.05" y="78" width="1.5" height="20" fill="#f8fafc"/>
   </g>
   <circle cx="33" cy="126" r="5" fill="#0f766e"/>
   <text x="45" y="130" class="legend-label">Allowed</text>
@@ -34,10 +34,10 @@
   <text x="45" y="165" class="legend-sub">Live coding permitted</text>
   <circle cx="297" cy="126" r="5" fill="#d97706"/>
   <text x="309" y="130" class="legend-label">Varies by round</text>
-  <text x="309" y="149" class="legend-stat">25 (31.6%)</text>
+  <text x="309" y="149" class="legend-stat">26 (32.9%)</text>
   <text x="309" y="165" class="legend-sub">Designated rounds or tracks</text>
   <circle cx="565" cy="126" r="5" fill="#475569"/>
   <text x="577" y="130" class="legend-label">Restricted</text>
-  <text x="577" y="149" class="legend-stat">51 (64.6%)</text>
+  <text x="577" y="149" class="legend-stat">50 (63.3%)</text>
   <text x="577" y="165" class="legend-sub">Prohibited unless authorized</text>
 </svg>

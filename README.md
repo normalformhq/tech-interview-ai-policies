@@ -15,13 +15,13 @@ Primary-sourced registry of official company policies on AI tools (Cursor, Claud
 | Stance | Companies | Meaning |
 | --- | ---: | --- |
 | Allowed | 3 | Official policy permits AI tools in live coding rounds |
-| Varies by round | 25 | AI tools are permitted in specific rounds, assessments, or tracks and restricted elsewhere |
-| Restricted | 51 | Live interviews and assessments prohibit AI tools unless explicitly authorized |
+| Varies by round | 26 | AI tools are permitted in specific rounds, assessments, or tracks and restricted elsewhere |
+| Restricted | 50 | Live interviews and assessments prohibit AI tools unless explicitly authorized |
 | **Total verified** | **79** | Latest verification date: `2027-01-01` ([JSON](data/policies.json) · [CSV](data/policies.csv)) |
 
 ## Where AI Is Permitted
 
-Companies that allow AI in live coding rounds (3) appear first, followed by companies where AI is permitted in designated rounds, assessments, or tracks (25).
+Companies that allow AI in live coding rounds (3) appear first, followed by companies where AI is permitted in designated rounds, assessments, or tracks (26).
 
 | Company | Where AI Is Allowed | Tools / Environment | Source |
 | --- | --- | --- | --- |
@@ -36,6 +36,7 @@ Companies that allow AI in live coding rounds (3) appear first, followed by comp
 | **Datadog** | AI coding interview, announced in advance | Not specified | [Datadog Candidate AI Guidelines](https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/) |
 | **DoorDash** | 60-minute AI-assisted working session | Your own machine and editor: Cursor, Claude Code, Codex | [DoorDash Careers Blog](https://careersatdoordash.com/blog/doordash-is-rebuilding-its-engineering-interviews-around-ai/) |
 | **Goldman Sachs** | Software diagnostics test | Limited assistant inside HackerRank | [Goldman Sachs HackerRank Guide](https://www.goldmansachs.com/careers/blog/guide-to-hackerrank) |
+| **Google** | Trial code comprehension round, some US software engineers | Provided by Google: Gemini | [Google Virtual Interviews (PDF)](https://services.google.com/fh/files/misc/general_virtual_interviews_candidate_resource.pdf) |
 | **Instacart** | Some live technical interviews, some CodeSignal tests | Assistant inside CodeSignal | [Instacart AI Usage Guide](https://www.instacart.careers/ai-usage-guide) |
 | **Jane Street** | Some newer onsite interviews | Not specified | [Jane Street Tech Blog](https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/) |
 | **LinkedIn** | Only where the recruiting team or test instructions allow it | Not specified | [LinkedIn AI Usage in Hiring](https://careers.linkedin.com/Howwehire/ai-usage) |
@@ -90,7 +91,7 @@ Companies that allow AI in live coding rounds (3) appear first, followed by comp
 | **Expedia Group** *(Early career SDE)* | Restricted | Do not use AI to answer interview questions. | [Expedia Group SDE Prep Hub](https://careers.expediagroup.com/emergingtalent-prephub-sde/) | 2026-12-23 |
 | **GitLab** | Allowed | GitLab encourages AI in its interviews and has guidelines for it. | [GitLab Handbook](https://handbook.gitlab.com/handbook/hiring/interviewing/technical/) | 2026-12-23 |
 | **Goldman Sachs** | Varies | The software diagnostics test has a limited built-in AI assistant. It helps with syntax and wording but won't solve the task. | [Goldman Sachs HackerRank Guide](https://www.goldmansachs.com/careers/blog/guide-to-hackerrank) | 2026-12-23 |
-| **Google** | Restricted | No AI to help you answer questions during an interview. | [Google Virtual Interviews (PDF)](https://services.google.com/fh/files/misc/general_virtual_interviews_candidate_resource.pdf) | 2026-12-23 |
+| **Google** | Varies | Google is trialing a round where some US software engineering candidates use Gemini. In every other interview the rule is no AI, so ask your recruiter. | [Google Virtual Interviews (PDF)](https://services.google.com/fh/files/misc/general_virtual_interviews_candidate_resource.pdf) | 2027-01-01 |
 | **Google DeepMind** | Restricted | No AI in live interviews or interview tasks unless you are told otherwise. AI is fine for preparing. | [Interviewing at Google DeepMind (PDF)](https://storage.googleapis.com/deepmind-media/DeepMind.com/Assets/Docs/interviewing-at-google-deepmind.pdf) | 2026-12-23 |
 | **Hudson River Trading** | Restricted | HRT calls using LLMs in the earlier stages cheating, and does not interview those candidates again. | [HRT Engineering Interview Q&A](https://www.hudsonrivertrading.com/hrtbeat/engineering-and-interviewing-at-hrt/) | 2026-12-23 |
 | **IBM** | Restricted | No AI in assessments, technical tests, coding challenges or live interviews. AI is fine for preparing and for grammar. | [IBM Application Process](https://www.ibm.com/careers/application-process) | 2026-12-23 |
