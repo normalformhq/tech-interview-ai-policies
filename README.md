@@ -2,7 +2,7 @@
 
 Primary-sourced registry of official company policies on AI tools (Cursor, Claude Code, GitHub Copilot, ChatGPT) in technical interviews, coding assessments, and preparation.
 
-[![Dataset License: CC0-1.0](https://img.shields.io/badge/dataset-CC0--1.0-0f766e.svg?style=flat)](LICENSE) [![Weekly Link Check](https://github.com/normalformhq/tech-interview-ai-policies/actions/workflows/check-links.yml/badge.svg)](https://github.com/normalformhq/tech-interview-ai-policies/actions/workflows/check-links.yml) [![Companies Tracked](https://img.shields.io/badge/companies-65%20verified-334155.svg?style=flat)](#all-verified-companies)
+[![Dataset License: CC0-1.0](https://img.shields.io/badge/dataset-CC0--1.0-0f766e.svg?style=flat)](LICENSE) [![Weekly Link Check](https://github.com/normalformhq/tech-interview-ai-policies/actions/workflows/check-links.yml/badge.svg)](https://github.com/normalformhq/tech-interview-ai-policies/actions/workflows/check-links.yml) [![Companies Tracked](https://img.shields.io/badge/companies-79%20verified-334155.svg?style=flat)](#all-verified-companies)
 
 > Maintained by [NormalForm](https://www.normalform.io). Filter by stance, search by tool, and browse full company interview loop breakdowns on the live interactive tracker: **[normalform.io/companies/ai-policies](https://www.normalform.io/companies/ai-policies)**.
 
@@ -10,26 +10,28 @@ Primary-sourced registry of official company policies on AI tools (Cursor, Claud
 
 ## Summary
 
-![Tech interview AI policy stance breakdown across 65 verified companies](.github/assets/stance-breakdown.svg)
+![Tech interview AI policy stance breakdown across 79 verified companies](.github/assets/stance-breakdown.svg)
 
 | Stance | Companies | Meaning |
 | --- | ---: | --- |
-| Allowed | 4 | Official policy permits AI tools in live coding rounds |
-| Varies by round | 20 | AI tools are permitted in specific rounds, assessments, or tracks and restricted elsewhere |
-| Restricted | 41 | Live interviews and assessments prohibit AI tools unless explicitly authorized |
-| **Total verified** | **65** | Latest verification date: `2026-12-23` ([JSON](data/policies.json) · [CSV](data/policies.csv)) |
+| Allowed | 3 | Official policy permits AI tools in live coding rounds |
+| Varies by round | 25 | AI tools are permitted in specific rounds, assessments, or tracks and restricted elsewhere |
+| Restricted | 51 | Live interviews and assessments prohibit AI tools unless explicitly authorized |
+| **Total verified** | **79** | Latest verification date: `2027-01-01` ([JSON](data/policies.json) · [CSV](data/policies.csv)) |
 
 ## Where AI Is Permitted
 
-Companies that allow AI in live coding rounds (4) appear first, followed by companies where AI is permitted in designated rounds, assessments, or tracks (20).
+Companies that allow AI in live coding rounds (3) appear first, followed by companies where AI is permitted in designated rounds, assessments, or tracks (25).
 
 | Company | Where AI Is Allowed | Tools / Environment | Source |
 | --- | --- | --- | --- |
-| **Airwallex** | Engineering interviews | Not specified | [Airwallex Careers Blog](https://careers.airwallex.com/blog/airwallex-ai-first/) |
 | **Canva** *(Backend, frontend and ML)* | AI-assisted coding interview | The tools you prefer: Cursor, GitHub Copilot, Claude | [Canva Engineering Blog](https://www.canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews/) |
 | **GitLab** | Technical interviews | See the handbook guidelines | [GitLab Handbook](https://handbook.gitlab.com/handbook/hiring/interviewing/technical/) |
 | **Roku** *(Early career engineering)* | AI fluency assessment and hands-on exercise | Not specified | [Roku Early Careers Posting](https://www.weareroku.com/jobs/software-engineer-early-careers-ai-ui-san-jose-california-united-states) |
+| **Airwallex** *(From a software engineering job post)* | Where you are told AI is allowed | Not specified | [Airwallex Job Posting](https://careers.airwallex.com/job/fe00d5d7-9db3-4a12-8ac2-3e5373857782/software-engineer-spend/) |
 | **Amazon** | SDE coding assessment | Assistant built into the coding platform | [About Amazon Hiring Update](https://www.aboutamazon.com/news/workplace/artificial-intelligence-resume-jobs-hiring-amazon) |
+| **Booking.com** | Some technical roles, ask your recruiter | Not specified | [Booking.com Candidate AI Recommendations](https://careers.booking.com/candidate-ai-usage-recommendations/) |
+| **Cloudflare** *(From an engineering job application)* | Optional application project | Not specified | [Cloudflare Job Application](https://job-boards.greenhouse.io/cloudflare/jobs/8105716) |
 | **Coinbase** | Coding and debugging interview | The tools you would use at work | [Coinbase Blog](https://www.coinbase.com/blog/interviewing-engineers-in-the-ai-era-lessons-from-a-year-of-rebuilding) |
 | **Datadog** | AI coding interview, announced in advance | Not specified | [Datadog Candidate AI Guidelines](https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/) |
 | **DoorDash** | 60-minute AI-assisted working session | Your own machine and editor: Cursor, Claude Code, Codex | [DoorDash Careers Blog](https://careersatdoordash.com/blog/doordash-is-rebuilding-its-engineering-interviews-around-ai/) |
@@ -40,10 +42,12 @@ Companies that allow AI in live coding rounds (4) appear first, followed by comp
 | **Meta** | Many interviews, confirm with your recruiter | Assistant inside CoderPad | [Meta Careers Hiring Process](https://www.metacareers.com/hiring-process/) |
 | **Notion** *(Full-stack SWE)* | One onsite coding interview | Your own editor: Cursor, GitHub Copilot, Claude Code | [Notion AI-Enabled Coding Guide](https://notion.notion.site/AI-Enabled-Coding-Interview-Fullstack-2e6efdeead058042a444c8bac3dba130) |
 | **OpenAI** | Some assessments, named in your prep materials | Not specified | [OpenAI Interview Guide](https://openai.com/interview-guide/) |
+| **Oracle** | Where your interviewer tells you to use it | Not specified | [Oracle Careers Blog](https://blogs.oracle.com/jobsatoracle/navigating-your-job-search-ai-bestpractices) |
 | **Perplexity** | Agentic coding and spike interviews | AI coding agents | [Perplexity Hands-on Coding Guide](https://interviewresources.perplexity.ai/hands-on-coding/) |
 | **Pinterest** | Some take-homes and parts of a live screen | Not specified | [Pinterest AI in Hiring Philosophy](https://www.pinterestcareers.com/candidate-hub/our-philosophy-on-ai-in-hiring/) |
 | **PostHog** | Paid work day project, not its debugging session | Not specified | [PostHog Handbook](https://posthog.com/handbook/people/hiring-process/engineering-hiring) |
 | **Red Hat** | Technical interviews on some teams, ask first | Not specified | [Red Hat AI Usage Guidelines](https://www.redhat.com/en/jobs/ai-usage-guidelines) |
+| **Shopify** *(Engineering manager)* | Pair programming interview | Your own machine and editor | [Shopify Job Posting](https://www.shopify.com/careers/engineering-manager_227e8512-a274-4253-a0a1-825df6bbc0b9) |
 | **Snap** | AI-assisted coding interview | Not specified | [Snap How We Interview](https://careers.snap.com/how-we-interview?lang=en-US) |
 | **Uber** *(Data engineering guide)* | Some technical interviews, when your recruiter confirms it | AI agent provided by Uber | [Uber Data Engineering Interview Guide](https://jobs.uber.com/en/uber-interview-guide/data-engineering-interview-guide/) |
 | **Vercel** *(Full-stack SWE)* | Full-stack coding interview | Any tools you prefer | [Vercel Engineering Prep Guide](https://v0-eng-prep-guide.vercel.app/) |
@@ -56,25 +60,33 @@ Companies that allow AI in live coding rounds (4) appear first, followed by comp
 | --- | --- | --- | --- | --- |
 | **Adobe** | Restricted | No AI recording, live note-taking or prompting tools during hiring conversations, unless Adobe invites you to use them. | [Adobe Careers AI Policy](https://careers.adobe.com/us/en/ai-and-your-hiring-experience) | 2026-12-23 |
 | **Agoda** | Restricted | No AI in interviews or take-home work unless Agoda says it is allowed. AI is fine for polishing your application and preparing. | [Agoda Interview Guide](https://careersatagoda.com/interview/) | 2026-12-23 |
-| **Airwallex** | Allowed | Engineering interviews test how well you work with AI instead of banning it. | [Airwallex Careers Blog](https://careers.airwallex.com/blog/airwallex-ai-first/) | 2026-12-23 |
+| **Airbnb** *(From an engineering job application)* | Restricted | No AI tools during the interview process unless Airbnb explicitly permits it. You agree to this when you apply. | [Airbnb Job Application](https://careers.airbnb.com/positions/8438314/) | 2027-01-01 |
+| **Airwallex** *(From a software engineering job post)* | Varies | No AI tools in live interviews unless you are told otherwise. Its engineering interviews also test how well you work with AI, so ask which rounds allow it. | [Airwallex Job Posting](https://careers.airwallex.com/job/fe00d5d7-9db3-4a12-8ac2-3e5373857782/software-engineer-spend/) | 2027-01-01 |
 | **Amazon** | Varies | The software engineering coding assessment gives you an interactive AI assistant. The page has no rule for live interviews. | [About Amazon Hiring Update](https://www.aboutamazon.com/news/workplace/artificial-intelligence-resume-jobs-hiring-amazon) | 2026-12-23 |
 | **AMD** | Restricted | No AI-generated answers in live interviews, and no AI-written code or writing submitted as your own. AI is fine for preparing. | [AMD Careers](https://www.amd.com/en/corporate/careers.html) | 2026-12-23 |
 | **Anthropic** | Restricted | No AI in live interviews or take-homes unless Anthropic says otherwise. Claude is fine for preparing and for polishing your own first draft. | [Anthropic Candidate AI Guidance](https://www.anthropic.com/candidate-ai-guidance) | 2026-12-23 |
+| **Arm** *(From an engineering job post)* | Restricted | No AI to complete assessment tasks, and interview answers must be your own. AI is fine for preparing. | [Arm Job Posting](https://careers.arm.com/job/austin/staff-design-engineer-power-management-clock-and-reset/33099/103169993808) | 2027-01-01 |
 | **Barclays** *(Experienced hires)* | Restricted | No third-party AI tools in interviews, including transcription bots and meeting assistants. | [Barclays Experienced Hire Applications](https://search.jobs.barclays/experienced-hire-applications) | 2026-12-23 |
+| **BlackRock** | Restricted | No AI in live interviews, technical assessments or recorded videos. Some technical roles include a set use of AI, and your recruiter tells you in advance. | [BlackRock AI Interview Guidance](https://careers.blackrock.com/en/ai-interview-guidance) | 2027-01-01 |
 | **Block (incl. Square)** | Restricted | No AI in live interviews unless the interviewer or recruiter allows it. AI is fine for preparing, and for take-home work if the instructions allow it. | [Block AI Hiring Principles](https://block.xyz/careers/our-ai-hiring-principles) | 2026-12-23 |
+| **Booking.com** | Varies | Advises against AI in interviews, coding tasks and online assessments. Some technical roles test how you use AI, so ask your recruiter. | [Booking.com Candidate AI Recommendations](https://careers.booking.com/candidate-ai-usage-recommendations/) | 2027-01-01 |
+| **Box** | Restricted | No AI tools unless Box says otherwise for a specific interview or exercise. It tells you ahead of time. | [Box AI in Our Hiring Process](https://careers.box.com/en/how-we-hire/ai-in-our-hiring-process/) | 2027-01-01 |
 | **Canva** *(Backend, frontend and ML)* | Allowed | Backend, frontend and machine learning candidates are expected to use AI tools in technical interviews. | [Canva Engineering Blog](https://www.canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews/) | 2026-12-23 |
 | **Capital One** | Restricted | No AI tools, outside help or transcription services in screenings, interviews or assessments, unless permission is given. | [Capital One Candidate Terms (PDF)](https://tbcdn.talentbrew.com/company/234/cms/candidate_terms_and_conditions_2025_1.pdf) | 2026-12-23 |
 | **Chime** | Restricted | No AI tools in interviews unless Chime approves it in writing. Breaking the rule can disqualify you. | [Chime Remote Interviewing Guide](https://careers.chime.com/life-at-chime/the-chime-guide-to-remote-interviewing/) | 2026-12-23 |
 | **Cisco (incl. Splunk)** | Restricted | No AI for scripted answers or for real-time solutions to coding or design problems. AI is fine for preparing and practicing. | [Cisco How We Hire](https://careers.cisco.com/global/en/how-we-hire) | 2026-12-23 |
 | **ClickHouse** *(Forward deployed engineer, SQL)* | Restricted | No AI tools in the live SQL session. | [ClickHouse Job Posting](https://jobs.ashbyhq.com/clickhouse/c3a55a5b-479c-409c-b5c5-8e0eec6b25f2) | 2026-12-23 |
+| **Cloudflare** *(From an engineering job application)* | Varies | AI-assisted coding is encouraged in the optional application project if you submit your prompt history. We found no published rule for live interviews. | [Cloudflare Job Application](https://job-boards.greenhouse.io/cloudflare/jobs/8105716) | 2027-01-01 |
 | **Coinbase** | Varies | AI tools are allowed, and scored, in the coding and debugging interview. Come ready to use the tools you'd use at work. | [Coinbase Blog](https://www.coinbase.com/blog/interviewing-engineers-in-the-ai-era-lessons-from-a-year-of-rebuilding) | 2026-12-23 |
 | **CrowdStrike** | Restricted | Do interviews and assessments without AI, unless you are explicitly asked to use it. CrowdStrike says so upfront. | [CrowdStrike Interviewing Guide](https://www.crowdstrike.com/en-us/careers/interviewing/) | 2026-12-23 |
 | **Datadog** | Varies | No AI in live coding, assessments or other interviews, except AI coding interviews. Datadog tells you in advance if yours is one. | [Datadog Candidate AI Guidelines](https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/) | 2026-12-23 |
 | **Deliveroo** *(Backend engineering)* | Restricted | No AI. AI-written submissions are rejected, and ChatGPT and Copilot are not allowed in live coding. | [Deliveroo Backend Interview Guide](https://careers.deliveroo.co.uk/our-interview-guide-backend-engineering/) | 2026-12-23 |
-| **DoorDash** | Varies | A 60-minute AI-assisted working session replaces traditional coding rounds. You use your own editor and an AI agent such as Cursor, Claude Code or Codex. | [DoorDash Careers Blog](https://careersatdoordash.com/blog/doordash-is-rebuilding-its-engineering-interviews-around-ai/) | 2026-12-23 |
+| **DoorDash** | Varies | AI is expected in the 60-minute AI-assisted session, in your own editor. In other live interviews, no AI unless your interviewer invites you to use it. | [DoorDash Careers Blog](https://careersatdoordash.com/blog/doordash-is-rebuilding-its-engineering-interviews-around-ai/) | 2027-01-01 |
 | **Dropbox** | Restricted | AI is not allowed in interviews or assessments unless Dropbox says so. It encourages AI for proofreading and preparing. | [Dropbox How We Hire](https://www.dropbox.jobs/en/how-we-hire/) | 2026-12-23 |
 | **eBay** | Restricted | No AI-generated answers during interviews. AI is fine for practice and preparing. | [eBay How We Hire](https://careers.ebayinc.com/how-we-hire/) | 2026-12-23 |
 | **Elastic** | Restricted | No AI in interviews. You may prepare with it, but be ready to explain your approach. | [Elastic Interview AI Guidelines](https://www.elastic.co/blog/ai-guidelines-interview-process) | 2026-12-23 |
+| **ElevenLabs** *(From an engineering job application)* | Restricted | Live coding interviews are done without AI. The application form asks if you are comfortable with that. | [ElevenLabs Job Application](https://jobs.ashbyhq.com/ElevenLabs/1b90a2b2-1352-458d-b2b7-3900f6e02df5/application) | 2027-01-01 |
+| **Etsy** | Restricted | No AI in live interviews. For assignments, be ready to explain which tools you used, including AI. | [Etsy AI Guidance](https://careers.etsy.com/ai-guidance) | 2027-01-01 |
 | **Expedia Group** *(Early career SDE)* | Restricted | Do not use AI to answer interview questions. | [Expedia Group SDE Prep Hub](https://careers.expediagroup.com/emergingtalent-prephub-sde/) | 2026-12-23 |
 | **GitLab** | Allowed | GitLab encourages AI in its interviews and has guidelines for it. | [GitLab Handbook](https://handbook.gitlab.com/handbook/hiring/interviewing/technical/) | 2026-12-23 |
 | **Goldman Sachs** | Varies | The software diagnostics test has a limited built-in AI assistant. It helps with syntax and wording but won't solve the task. | [Goldman Sachs HackerRank Guide](https://www.goldmansachs.com/careers/blog/guide-to-hackerrank) | 2026-12-23 |
@@ -95,8 +107,8 @@ Companies that allow AI in live coding rounds (4) appear first, followed by comp
 | **Monzo** *(Backend engineering)* | Restricted | No AI models during interviews. AI is fine for research and preparing. | [Monzo Backend Interview Guide](https://monzo.com/blog/demystifying-the-backend-engineering-interview-process) | 2026-12-23 |
 | **Notion** *(Full-stack SWE)* | Varies | AI is encouraged in one onsite coding interview. In the others, AI that writes code isn't allowed. | [Notion AI-Enabled Coding Guide](https://notion.notion.site/AI-Enabled-Coding-Interview-Fullstack-2e6efdeead058042a444c8bac3dba130) | 2026-12-23 |
 | **NVIDIA** | Restricted | Using unapproved tools such as ChatGPT during an interview disqualifies you. | [NVIDIA How We Hire](https://www.nvidia.com/en-us/about-nvidia/careers/how-we-hire/) | 2026-12-23 |
-| **Okta** | Restricted | AI is fine for preparing. During interviews and technical screens, no AI recording, transcribing or note-taking without Okta's written consent. | [Okta Interview Guide](https://oktainterviewguide.splashthat.com/) | 2026-12-23 |
 | **OpenAI** | Varies | Some assessments allow AI and others test you without it. Your prep materials say which. | [OpenAI Interview Guide](https://openai.com/interview-guide/) | 2026-12-23 |
+| **Oracle** | Varies | Your interviewer may tell you to use AI tools. Ask if and when it is allowed. AI is encouraged for preparing. | [Oracle Careers Blog](https://blogs.oracle.com/jobsatoracle/navigating-your-job-search-ai-bestpractices) | 2027-01-01 |
 | **Perplexity** | Varies | AI agents are allowed in the agentic coding and spike interviews. In hands-on coding, AI can only answer questions such as how a library works. | [Perplexity Hands-on Coding Guide](https://interviewresources.perplexity.ai/hands-on-coding/) | 2026-12-23 |
 | **Pinterest** | Varies | AI is invited in some take-homes and parts of a live screen. Everywhere else, assume it isn't allowed. | [Pinterest AI in Hiring Philosophy](https://www.pinterestcareers.com/candidate-hub/our-philosophy-on-ai-in-hiring/) | 2026-12-23 |
 | **PostHog** | Varies | AI is allowed for the paid work day project, but not in its debugging session. | [PostHog Handbook](https://posthog.com/handbook/people/hiring-process/engineering-hiring) | 2026-12-23 |
@@ -106,11 +118,16 @@ Companies that allow AI in live coding rounds (4) appear first, followed by comp
 | **Roblox** *(Engineering)* | Restricted | No LLMs for coding, debugging, tests or system design in technical interviews. Looking up syntax is fine if you tell your interviewer. | [Interviewing at Roblox](https://careers.roblox.com/interviewing-at-roblox) | 2026-12-23 |
 | **Roku** *(Early career engineering)* | Allowed | Early-career engineers are expected to use AI tools. An AI fluency assessment or a hands-on exercise tests it directly. | [Roku Early Careers Posting](https://www.weareroku.com/jobs/software-engineer-early-careers-ai-ui-san-jose-california-united-states) | 2026-12-23 |
 | **Salesforce** | Restricted | No AI in the interview or the HackerRank test unless your interviewer asks you to use it. AI is fine for preparing. | [Salesforce Candidate Interview Tips](https://www.salesforce.com/blog/salesforce-candidate-interview-tips/) | 2026-12-23 |
+| **Samsara** *(From an engineering job application)* | Restricted | No AI tools in any part of the interview process. You agree to this when you apply. | [Samsara Job Application](https://www.samsara.com/company/careers/roles/7858719) | 2027-01-01 |
+| **SAP** | Restricted | No AI tools in video, phone or recorded interviews. Any AI help in an online assessment counts as cheating. | [SAP Use of AI in Recruiting](https://jobs.sap.com/en/how-we-hire/use-of-ai-in-the-recruiting-process/) | 2027-01-01 |
+| **Sentry** | Restricted | Use AI to prepare, but not during interviews. Searching online, including documentation, is fine in technical interviews. | [Sentry Candidate Guide (PDF)](https://sentry.io/astro-assets/careers/interviewing-at-sentry-candidate-guide.pdf) | 2026-12-25 |
 | **ServiceNow** | Restricted | Do interviews, tests and technical challenges without AI unless ServiceNow says otherwise. AI is fine for preparing. | [ServiceNow AI Hiring Guidelines](https://careers.servicenow.com/using-ai-during-the-hiring-process/) | 2026-12-23 |
+| **Shopify** *(Engineering manager)* | Varies | Engineering managers do a pair programming interview in their own editor, using AI. We found no published rule for its other interviews. | [Shopify Job Posting](https://www.shopify.com/careers/engineering-manager_227e8512-a274-4253-a0a1-825df6bbc0b9) | 2027-01-01 |
 | **Siemens** | Restricted | No AI in live interviews or assessments, unless the test is about AI skills. AI is fine for proofreading, translation and preparing. | [Siemens How to Apply](https://www.siemens.com/en-us/company/jobs/how-to-apply/) | 2026-12-23 |
 | **Snap** | Varies | AI is used in the AI-assisted coding interview. In every other interview it isn't allowed unless you are told so. | [Snap How We Interview](https://careers.snap.com/how-we-interview?lang=en-US) | 2026-12-23 |
 | **Snowflake** | Restricted | No AI in coding interviews, assessments or take-homes. AI is fine for preparing and polishing your resume. | [Snowflake AI Cheat Sheet](https://careers.snowflake.com/us/en/blogarticle/ai-cheat-sheet-how-and-when-to-use-ai-in-your-snowflake-interview) | 2026-12-23 |
 | **Toast** | Restricted | No live AI tools in interviews or assessments unless told otherwise. AI is fine for preparing. | [Toast AI in Hiring](https://careers.toasttab.com/ai-in-hiring) | 2026-12-23 |
+| **Twilio** | Restricted | No AI tools to create or feed answers in live interviews. Do assessments on your own. | [Twilio Candidate AI Policy (PDF)](https://www.twilio.com/content/dam/twilio-com/global/en/company/jobs/candidate-assets/candidate-ai-responsible-use-policy.pdf) | 2027-01-01 |
 | **Two Sigma** | Restricted | ChatGPT and other AI tools are strictly prohibited. If Two Sigma thinks you used one, it can disqualify you. | [Two Sigma SWE Interview Guide](https://www.twosigma.com/careers/interviewing-for-software-engineering/) | 2026-12-23 |
 | **Uber** *(Data engineering guide)* | Varies | No AI unless your recruiter says so. Some technical interviews provide an AI agent, and your recruiter will tell you ahead of time. | [Uber Data Engineering Interview Guide](https://jobs.uber.com/en/uber-interview-guide/data-engineering-interview-guide/) | 2026-12-23 |
 | **Vercel** *(Full-stack SWE)* | Varies | You may use AI in the full-stack coding interview. Interviewers watch how and where you use it. | [Vercel Engineering Prep Guide](https://v0-eng-prep-guide.vercel.app/) | 2026-12-23 |
@@ -118,6 +135,7 @@ Companies that allow AI in live coding rounds (4) appear first, followed by comp
 | **Waymo** | Restricted | No AI in live interviews. No AI in coding assessments unless the instructions say so. | [Waymo How We Hire](https://careers.withwaymo.com/how-we-hire) | 2026-12-23 |
 | **Wise** | Varies | No AI in live interviews, including pair programming and system design. AI is encouraged in take-homes if you say how you used it. | [Wise AI in Recruitment](https://wise.jobs/using-ai-in-our-wise-recruitment-process) | 2026-12-23 |
 | **Yandex** *(Backend coding)* | Restricted | AI assistants such as Copilot, ChatGPT and Cursor are not allowed while you solve coding tasks. Standard autocomplete is fine. | [Yandex Backend Interview Guide](https://yandex.ru/jobs/interview/backend) | 2026-12-23 |
+| **Zalando** | Restricted | No AI for coding challenges or case studies unless Zalando says otherwise, and no reading AI-written scripts in interviews. | [Zalando Jobs Blog](https://jobs.zalando.com/en/blog/using-generative-ai-for-your-job-application) | 2027-01-01 |
 | **Zscaler** | Restricted | No AI help in live interviews or live coding, unless a challenge is designed to include it. AI is fine for preparing. | [Zscaler Candidate AI Guide](https://www.zscaler.com/aicandidateguide) | 2026-12-23 |
 
 ## Ask Your Recruiter Before the Loop (Copy-Paste Template)
