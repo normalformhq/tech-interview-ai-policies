@@ -590,18 +590,20 @@
       "company": "Google",
       "scope": "company_wide",
       "scope_note": null,
-      "stance": "restricted",
-      "live_allowed": false,
+      "stance": "varies_by_round",
+      "live_allowed": null,
       "prep_allowed": null,
-      "allowed_tools": [],
-      "allowed_round": null,
-      "environment": null,
+      "allowed_tools": [
+        "Gemini"
+      ],
+      "allowed_round": "Trial code comprehension round, some US software engineers",
+      "environment": "Provided by Google",
       "enforcement": null,
-      "summary": "No AI to help you answer questions during an interview.",
-      "details": "No AI to help you answer questions during an interview. From the page: \"Do not use AI during the interview to help you answer questions.\"",
+      "summary": "Google is trialing a round where some US software engineering candidates use Gemini. In every other interview the rule is no AI, so ask your recruiter.",
+      "details": "Google is trialing a code comprehension round where some US software engineering candidates use Gemini. Its vice president of recruiting confirmed the trial to Business Insider in May 2026. It is not on the linked page, which gives the default rule: \"Do not use AI during the interview to help you answer questions.\"",
       "source_url": "https://services.google.com/fh/files/misc/general_virtual_interviews_candidate_resource.pdf",
       "source_label": "Google Virtual Interviews (PDF)",
-      "observed_on": "2026-12-23"
+      "observed_on": "2027-01-01"
     },
     {
       "company_id": "google-deepmind",
